@@ -105,6 +105,7 @@ case.records, case.steps, case.harmless, case.questions
 
 ## Related tools
 
+- [clockwitness](https://github.com/azimkhanrazdva/clockwitness): which log has a wrong clock, and why
 - [logwitness](https://github.com/azimkhanrazdva/logwitness): checks the facts of an AI report against the logs
 - [sigma-shift](https://github.com/azimkhanrazdva/sigma-shift): which events a changed Sigma rule no longer catches
 - [fp-sieve](https://github.com/azimkhanrazdva/fp-sieve): exclusions for false alerts, tested against your closed alerts
