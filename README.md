@@ -103,6 +103,12 @@ case.records, case.steps, case.harmless, case.questions
 - The attacks follow well-known techniques. They measure whether you notice the usual, not the new.
 - Do not train a detector on it. It would learn how logtheater writes logs and not how attackers work.
 
+## Related tools
+
+- [logwitness](https://github.com/azimkhanrazdva/logwitness): checks the facts of an AI report against the logs
+- [sigma-shift](https://github.com/azimkhanrazdva/sigma-shift): which events a changed Sigma rule no longer catches
+- [fp-sieve](https://github.com/azimkhanrazdva/fp-sieve): exclusions for false alerts, tested against your closed alerts
+
 ## Кратко по-русски
 
 Генератор учебных журналов Windows: обычный день в офисе, внутри одна атака и четыре безобидных совпадения, похожих на
