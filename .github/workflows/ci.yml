@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.11", "3.13"]
+        include:
+          - { os: windows-latest, python: "3.13" }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
+      - run: pytest -q
+
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install .
+      - name: Make a case and grade a perfect and an empty list of alerts
+        run: |
+          logtheater make case --scenario ransom --seed 5
+          python -c "import json; [print(n) for s in json.load(open('case/solution/answers.json'))['attack'] for n in s['events']]" > alerts.txt
+          logtheater grade case alerts.txt | tee result.txt
+          grep -q "8 of 8 steps" result.txt
+          grep -q ", 0 do not" result.txt
+          echo 1 | logtheater grade case - | grep -q "0 of 8 steps"
